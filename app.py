@@ -29,9 +29,6 @@ if not DATABASE_URL or not AUTH_SERVICE_URL:
 # --- Pool de Conexão com o Banco ---
 # Inicializa o pool de conexões (Mín: 1, Máx: 5 conexões)
 try:
-    # RealDictCursor definido no pool (e não em cada conn.cursor()): a
-    # instrumentação do OTel envolve o cursor_factory da conexão para gerar
-    # spans das queries; um cursor_factory explícito no cursor() a ignoraria.
     pool = SimpleConnectionPool(1, 5, dsn=DATABASE_URL, cursor_factory=RealDictCursor)
     log.info("Pool de conexões com o PostgreSQL inicializado.")
 except psycopg2.OperationalError as e:
